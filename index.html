@@ -1,0 +1,585 @@
+      
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uganda Freelance Pay & Invoice</title>
+
+<style>
+:root {
+  --blue: #1261c9;
+  --dark: #12345a;
+  --light: #f3f7fc;
+  --green: #16a34a;
+  --orange: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: #243449;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--blue);
+  color: white;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  font-size: 14px;
+  opacity: .9;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 14px rgba(0,0,0,.06);
+}
+
+h2 {
+  color: var(--dark);
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.profile {
+  background: linear-gradient(120deg, #1261c9, #2388e8);
+  color: white;
+  padding: 30px 22px;
+  border-radius: 16px;
+}
+
+.profile h2 {
+  color: white;
+  font-size: 27px;
+}
+
+.profile input {
+  background: rgba(255,255,255,.95);
+}
+
+.available {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d4deeb;
+  border-radius: 8px;
+  margin: 6px 0 14px;
+  font-size: 15px;
+  background: white;
+  color: #243449;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+  display: block;
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+button:hover {
+  opacity: .88;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.service {
+  border: 1px solid #e1e8f0;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.price {
+  color: var(--blue);
+  font-size: 19px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.invoice-preview {
+  display: none;
+  background: #f0f7ff;
+  border: 1px solid #b9d7fa;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.invoice-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 12px 0;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.unpaid {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.small-btn {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.danger {
+  background: #dc2626;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header h1 { font-size: 21px; }
+  .card { padding: 17px; }
+  .profile h2 { font-size: 23px; }
+  button { width: 100%; }
+  .small-btn { width: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🇺🇬 Uganda Freelance Pay & Invoice</h1>
+  <p>Show your skills. Get hired. Get paid.</p>
+</header>
+
+<div class="container">
+
+  <!-- FREELANCER PROFILE -->
+  <section class="profile card">
+    <h2 id="displayName">Your Freelancer Name</h2>
+    <p id="displayTitle">Virtual Assistant, Writer & Translator</p>
+    <span class="available">● AVAILABLE FOR HIRE</span>
+
+    <div style="margin-top:20px">
+      <label>Freelancer Name</label>
+      <input id="freelancerName" placeholder="Enter your name"
+        value="Your Freelancer Name">
+
+      <label>Your Professional Title</label>
+      <input id="freelancerTitle"
+        value="Virtual Assistant, Writer & Translator">
+
+      <button onclick="saveProfile()">Update Profile</button>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="card">
+    <h2>My Services & Rates</h2>
+
+    <div class="service-grid">
+
+      <div class="service">
+        <h3>📊 Data Entry & Excel</h3>
+        <p>Fast Data Entry & Excel Cleanup</p>
+        <div class="price">$10 / UGX 37,000</div>
+        <button onclick="orderService('Fast Data Entry & Excel Cleanup',10,37000)">
+          Order Service
+        </button>
+      </div>
+
+      <div class="service">
+        <h3>🌍 Translation</h3>
+        <p>English / Swahili / Luganda Translation</p>
+        <div class="price">$15 / UGX 55,000</div>
+        <button onclick="orderService('English / Swahili / Luganda Translation',15,55000)">
+          Order Service
+        </button>
+      </div>
+
+      <div class="service">
+        <h3>✍️ Writing</h3>
+        <p>Article Writing & Social Media Captions</p>
+        <div class="price">$15 / UGX 55,000</div>
+        <button onclick="orderService('Article Writing & Social Media Captions',15,55000)">
+          Order Service
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INVOICE GENERATOR -->
+  <section class="card" id="invoiceSection">
+    <h2>🧾 Instant Client Invoice Generator</h2>
+    <p>Create a professional invoice and send it to your client.</p>
+
+    <form id="invoiceForm">
+
+      <label>Client Name</label>
+      <input id="clientName" required placeholder="Enter client name">
+
+      <label>Client Email / WhatsApp</label>
+      <input id="clientContact" required
+        placeholder="Email address or WhatsApp number">
+
+      <label>Service Description</label>
+      <textarea id="description" rows="3" required
+        placeholder="Describe the work you will provide"></textarea>
+
+      <label>Amount</label>
+      <input id="amount" type="number" min="0.01" step="0.01"
+        required placeholder="Enter amount">
+
+      <label>Currency</label>
+      <select id="currency">
+        <option value="USD">USD ($)</option>
+        <option value="UGX">UGX (USh)</option>
+      </select>
+
+      <label>Payment Link (Flutterwave / Pesapal / Payoneer)</label>
+      <input id="paymentLink" type="url"
+        placeholder="Paste your real payment link (optional)">
+
+      <button type="submit">Generate & Copy Invoice</button>
+
+    </form>
+
+    <div class="invoice-preview" id="invoicePreview">
+      <h3>Invoice Preview</h3>
+      <p id="invoiceText"></p>
+      <button onclick="copyInvoice()">Copy for WhatsApp / Email</button>
+    </div>
+  </section>
+
+  <!-- SAVED INVOICES -->
+  <section class="card">
+    <h2>📁 Saved Invoices & Payment Tracker</h2>
+    <p>Track your client payments below.</p>
+    <div id="invoiceList"></div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 Uganda Freelance Pay & Invoice</p>
+  <p>Helping Ugandan freelancers work globally.</p>
+</footer>
+
+<script>
+
+let currentInvoiceText = "";
+let invoices = JSON.parse(
+  localStorage.getItem("ugandaInvoices") || "[]"
+);
+
+// PROFILE
+function saveProfile() {
+  const name = document.getElementById("freelancerName").value.trim();
+  const title = document.getElementById("freelancerTitle").value.trim();
+
+  if (!name || !title) {
+    alert("Please enter your name and professional title.");
+    return;
+  }
+
+  localStorage.setItem("freelancerName", name);
+  localStorage.setItem("freelancerTitle", title);
+
+  updateProfile();
+  alert("Your freelancer profile has been updated!");
+}
+
+function updateProfile() {
+  document.getElementById("displayName").textContent =
+    localStorage.getItem("freelancerName") || "Your Freelancer Name";
+
+  document.getElementById("displayTitle").textContent =
+    localStorage.getItem("freelancerTitle") ||
+    "Virtual Assistant, Writer & Translator";
+
+  document.getElementById("freelancerName").value =
+    localStorage.getItem("freelancerName") || "Your Freelancer Name";
+
+  document.getElementById("freelancerTitle").value =
+    localStorage.getItem("freelancerTitle") ||
+    "Virtual Assistant, Writer & Translator";
+}
+
+// ORDER SERVICE
+function orderService(service, usd, ugx) {
+  document.getElementById("description").value = service;
+  document.getElementById("amount").value = usd;
+  document.getElementById("currency").value = "USD";
+
+  document.getElementById("invoiceSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// GENERATE INVOICE
+document.getElementById("invoiceForm").addEventListener(
+  "submit", function(e) {
+
+    e.preventDefault();
+
+    const client = document.getElementById("clientName").value.trim();
+    const contact = document.getElementById("clientContact").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const amount = Number(document.getElementById("amount").value);
+    const currency = document.getElementById("currency").value;
+    const paymentLink =
+      document.getElementById("paymentLink").value.trim();
+
+    if (!client || !contact || !description ||
+        !Number.isFinite(amount) || amount <= 0) {
+      alert("Please enter valid invoice details.");
+      return;
+    }
+
+    if (paymentLink) {
+      try {
+        const url = new URL(paymentLink);
+        if (!["http:", "https:"].includes(url.protocol)) {
+          throw new Error("Invalid link");
+        }
+      } catch {
+        alert("Please enter a valid payment link beginning with https://");
+        return;
+      }
+    }
+
+    const freelancer =
+      localStorage.getItem("freelancerName") || "Your Freelancer Name";
+
+    const invoiceNumber = "UGF-" + Date.now();
+    const date = new Date().toLocaleDateString();
+
+    const formattedAmount = currency === "UGX"
+      ? "UGX " + amount.toLocaleString("en-UG")
+      : "$" + amount.toFixed(2);
+
+    currentInvoiceText =
+`🇺🇬 UGANDA FREELANCE PAY & INVOICE
+----------------------------------
+INVOICE: ${invoiceNumber}
+DATE: ${date}
+
+FROM: ${freelancer}
+
+BILL TO: ${client}
+CONTACT: ${contact}
+
+SERVICE:
+${description}
+
+TOTAL AMOUNT: ${formattedAmount}
+
+PAYMENT STATUS: UNPAID
+
+PAYMENT LINK:
+${paymentLink || "Contact freelancer for payment instructions."}
+
+Thank you for choosing my freelance services!
+----------------------------------`;
+
+    const invoice = {
+      id: invoiceNumber,
+      client,
+      contact,
+      description,
+      amount,
+      currency,
+      paymentLink,
+      date,
+      text: currentInvoiceText,
+      status: "Unpaid"
+    };
+
+    invoices.unshift(invoice);
+    saveInvoices();
+
+    document.getElementById("invoiceText").textContent =
+      currentInvoiceText;
+
+    document.getElementById("invoicePreview").style.display = "block";
+
+    copyInvoice();
+
+    document.getElementById("invoicePreview").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+);
+
+// COPY INVOICE
+async function copyInvoice() {
+  try {
+    await navigator.clipboard.writeText(currentInvoiceText);
+    alert("Invoice copied! You can now paste it into WhatsApp or Email.");
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = currentInvoiceText;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("Invoice copied! You can now paste it into WhatsApp or Email.");
+  }
+}
+
+// SAVE INVOICES
+function saveInvoices() {
+  localStorage.setItem("ugandaInvoices", JSON.stringify(invoices));
+  displayInvoices();
+}
+
+// DISPLAY INVOICES
+function displayInvoices() {
+  const list = document.getElementById("invoiceList");
+
+  if (!invoices.length) {
+    list.innerHTML = "<p>No invoices created yet.</p>";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  invoices.forEach(invoice => {
+    const item = document.createElement("div");
+    item.className = "invoice-item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = invoice.client;
+
+    const details = document.createElement("p");
+    details.textContent =
+      invoice.id + " | " + invoice.date + " | " +
+      invoice.description;
+
+    const amount = document.createElement("p");
+    amount.textContent = invoice.currency === "UGX"
+      ? "UGX " + Number(invoice.amount).toLocaleString("en-UG")
+      : "$" + Number(invoice.amount).toFixed(2);
+
+    const status = document.createElement("span");
+    status.className = "status " +
+      (invoice.status === "Paid" ? "paid" : "unpaid");
+    status.textContent = invoice.status;
+
+    const toggle = document.createElement("button");
+    toggle.className = "small-btn";
+    toggle.textContent = invoice.status === "Paid"
+      ? "Mark Unpaid"
+      : "Mark Paid";
+
+    toggle.onclick = () => {
+      invoice.status = invoice.status === "Paid" ? "Unpaid" : "Paid";
+      saveInvoices();
+    };
+
+    const copy = document.createElement("button");
+    copy.className = "small-btn";
+    copy.textContent = "Copy Invoice";
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(invoice.text);
+        alert("Invoice copied!");
+      } catch {
+        alert("Copy unavailable. Open the invoice and copy its text.");
+      }
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "small-btn danger";
+    remove.textContent = "Delete";
+    remove.onclick = () => {
+      if (confirm("Delete this invoice permanently?")) {
+        invoices = invoices.filter(i => i.id !== invoice.id);
+        saveInvoices();
+      }
+    };
+
+    item.append(
+      heading, details, amount, status,
+      document.createElement("br"),
+      toggle, copy, remove
+    );
+
+    list.appendChild(item);
+  });
+}
+
+// INITIALIZE
+updateProfile();
+displayInvoices();
+
+</script>
+
+</body>
+</html>
